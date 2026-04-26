@@ -28,11 +28,17 @@ export async function seedDatabase() {
         }
       });
 
-      if (error) throw error;
-
-      results.push(`Sukses: ${user.name} (${user.id})`);
+      if (error) {
+        if (error.message.includes('already registered')) {
+          results.push(`${user.id}: OK (Sudah Terdaftar)`);
+        } else {
+          results.push(`${user.id}: Error (${error.message})`);
+        }
+      } else {
+        results.push(`${user.id}: Berhasil`);
+      }
     } catch (error: any) {
-      results.push(`Info ${user.id}: ${error.message}`);
+      results.push(`${user.id}: Fatal (${error.message})`);
     }
   }
   return results;

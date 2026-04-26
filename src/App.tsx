@@ -48,18 +48,32 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const [seeding, setSeeding] = useState(false);
+  const [showDemoOptions, setShowDemoOptions] = useState(false);
 
   const handleSeed = async () => {
     setSeeding(true);
     setError(null);
     try {
       const results = await seedDatabase();
-      setSuccess(`Database disiapkan: ${results.join(', ')}`);
+      setSuccess(`Akun simulasi dibuat! Coba login atau gunakan Mode Demo.`);
     } catch (err: any) {
       setError(`Gagal seeding: ${err.message}`);
     } finally {
       setSeeding(false);
     }
+  };
+
+  const enterDemoMode = (demoRole: Role) => {
+    // Fake user for demo
+    const demoUsers: Record<Role, any> = {
+      siswa: { email: 'siswa@demo.com', user_metadata: { display_name: 'Budi (Demo)', role: 'siswa', grade: 4 } },
+      umum: { email: 'orangtua@demo.com', user_metadata: { display_name: 'Wali Murid (Demo)', role: 'umum' } },
+      guru_kantin: { email: 'guru@demo.com', user_metadata: { display_name: 'Ibu Guru (Demo)', role: 'guru_kantin' } },
+      admin: { email: 'admin@demo.com', user_metadata: { display_name: 'Admin (Demo)', role: 'admin' } },
+    };
+    
+    setUser(demoUsers[demoRole]);
+    setSuccess(`Masuk sebagai ${demoRole.toUpperCase()} (Mode Demo)`);
   };
 
   useEffect(() => {
@@ -93,7 +107,13 @@ export default function App() {
       setSuccess('Berhasil masuk! Selamat belajar.');
     } catch (err: any) {
       console.error(err);
-      setError(err.message || 'Gagal masuk. Periksa kembali ID dan Kata Sandi Anda.');
+      if (err.message === 'Email not confirmed') {
+        setError('Login diblokir: Email belum dikonfirmasi. Karena ini NIS sekolah (fake email), silakan klik "MODE DEMO" di bawah untuk langsung masuk tanpa login.');
+      } else if (err.message === 'Invalid login credentials') {
+        setError('ID atau Kata Sandi salah. Pastikan Anda sudah klik "Buat Akun Simulasi" jika baru pertama kali.');
+      } else {
+        setError(err.message || 'Gagal masuk. Periksa kembali ID dan NIS Anda.');
+      }
     }
   };
 
@@ -267,15 +287,56 @@ export default function App() {
 
                 {/* Feedback Messages */}
                 {error && (
-                  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-6 p-4 bg-red-100 border-2 border-red-500 rounded-xl flex items-center gap-3 text-red-700 font-bold">
+                  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-6 p-4 bg-red-50 border-2 border-red-500 rounded-2xl flex items-center gap-3 text-red-600 text-sm font-bold">
                     <AlertCircle className="shrink-0" /> {error}
                   </motion.div>
                 )}
                 {success && (
-                  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-6 p-4 bg-green-100 border-2 border-green-500 rounded-xl flex items-center gap-3 text-green-700 font-bold">
+                  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-6 p-4 bg-green-50 border-2 border-green-500 rounded-2xl flex items-center gap-3 text-green-600 text-sm font-bold">
                     <CheckCircle2 className="shrink-0" /> {success}
                   </motion.div>
                 )}
+
+                {/* Seed Button Info */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                  <div className="bg-blue-50 border-2 border-primary rounded-[2rem] p-5 neo-shadow-sm flex flex-col items-center text-center gap-3">
+                    <div className="flex flex-col gap-0.5">
+                      <p className="text-[10px] font-black text-primary uppercase tracking-widest">Setup Database</p>
+                      <p className="text-[9px] font-bold text-slate-500">Buat akun NIS (12345, dll)</p>
+                    </div>
+                    <button 
+                      type="button"
+                      onClick={handleSeed}
+                      disabled={seeding}
+                      className="w-full bg-primary text-white py-2.5 rounded-xl border-2 border-black neo-shadow-xs font-black text-[10px] hover:translate-y-[1px] hover:shadow-none disabled:opacity-50 transition-all uppercase"
+                    >
+                      {seeding ? 'Syncing...' : 'Buat Akun NIS'}
+                    </button>
+                  </div>
+
+                  <div className="bg-yellow-50 border-2 border-[#fed000] rounded-[2rem] p-5 neo-shadow-sm flex flex-col items-center text-center gap-3">
+                    <div className="flex flex-col gap-0.5">
+                      <p className="text-[10px] font-black text-[#8a7100] uppercase tracking-widest">Mode Demo</p>
+                      <p className="text-[9px] font-bold text-slate-500">Masuk instan (Tanpa Login)</p>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2 w-full">
+                      <button 
+                        type="button"
+                        onClick={() => enterDemoMode('siswa')}
+                        className="bg-[#fed000] text-black py-2 rounded-xl border-2 border-black neo-shadow-xs font-black text-[9px] hover:translate-y-[1px] hover:shadow-none transition-all uppercase"
+                      >
+                        SISWA
+                      </button>
+                      <button 
+                        type="button"
+                        onClick={() => enterDemoMode('admin')}
+                        className="bg-black text-white py-2 rounded-xl border-2 border-slate-700 neo-shadow-xs font-black text-[9px] hover:translate-y-[1px] hover:shadow-none transition-all uppercase"
+                      >
+                        ADMIN
+                      </button>
+                    </div>
+                  </div>
+                </div>
 
                 {/* Login Form */}
                 <form onSubmit={handleSubmit} className="space-y-6">
@@ -329,6 +390,30 @@ export default function App() {
                     Masuk Sekarang
                     <Rocket className="w-8 h-8 md:w-10 md:h-10" />
                   </motion.button>
+
+                  <div className="pt-8 border-t-2 border-slate-100">
+                    <p className="text-center text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4">Cara Mencoba (Data Uji):</p>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                      <div className="bg-slate-50 p-2 rounded-xl border-2 border-black/5 text-center">
+                        <p className="text-[10px] font-black text-primary">SISWA</p>
+                        <p className="text-[10px] font-bold text-slate-400">ID: 12345</p>
+                      </div>
+                      <div className="bg-slate-50 p-2 rounded-xl border-2 border-black/5 text-center">
+                        <p className="text-[10px] font-black text-primary">ADMIN</p>
+                        <p className="text-[10px] font-bold text-slate-400">ID: ADMIN01</p>
+                      </div>
+                      <div className="bg-slate-50 p-2 rounded-xl border-2 border-black/5 text-center">
+                        <p className="text-[10px] font-black text-primary">GURU</p>
+                        <p className="text-[10px] font-bold text-slate-400">ID: GURU01</p>
+                      </div>
+                      <div className="bg-slate-50 p-2 rounded-xl border-2 border-black/5 text-center">
+                        <p className="text-[10px] font-black text-primary">UMUM</p>
+                        <p className="text-[10px] font-bold text-slate-400">ID: WALI01</p>
+                      </div>
+                    </div>
+                    <p className="text-center text-[10px] font-black text-red-500 mt-4 uppercase">Semua Kata Sandi: password123</p>
+                    <p className="text-center text-[8px] font-bold text-slate-300 mt-1 uppercase italic">Pastikan sudah klik "Buat Akun Simulasi" di atas.</p>
+                  </div>
                 </form>
 
                 <div className="mt-12 pt-8 border-t-4 border-dashed border-slate-200 text-center">

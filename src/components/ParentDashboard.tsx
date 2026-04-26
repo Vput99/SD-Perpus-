@@ -81,31 +81,31 @@ export default function ParentDashboard({ user, onLogout }: { user: any, onLogou
         <div className="p-6 border-b-2 border-slate-100">
            <div className="bg-slate-50 border-2 border-black rounded-2xl p-4 neo-shadow-sm mb-4">
               <p className="text-sm font-black text-primary">Hi, {displayName}!</p>
-              <p className="text-[10px] font-bold text-slate-400 uppercase italic">Level 12 Explorer</p>
+              <p className="text-[10px] font-bold text-slate-400 uppercase italic">Penjelajah Level 12</p>
            </div>
         </div>
 
         <div className="p-6 flex-grow flex flex-col gap-2">
           <nav className="flex flex-col gap-2">
-            <SidebarItem icon={<BookOpen size={20} />} label="Library" active />
-            <SidebarItem icon={<CheckSquare size={20} />} label="My Tasks" />
-            <SidebarItem icon={<Gem size={20} />} label="Coin Shop" />
-            <SidebarItem icon={<Compass size={20} />} label="Quests" />
-            <SidebarItem icon={<Trophy size={20} />} label="Hall of Fame" />
-            <SidebarItem icon={<Settings size={20} />} label="Settings" />
+            <SidebarItem icon={<BookOpen size={20} />} label="Perpustakaan" active />
+            <SidebarItem icon={<CheckSquare size={20} />} label="Tugas Saya" />
+            <SidebarItem icon={<Gem size={20} />} label="Toko Koin" />
+            <SidebarItem icon={<Compass size={20} />} label="Misi" />
+            <SidebarItem icon={<Trophy size={20} />} label="Galeri Prestasi" />
+            <SidebarItem icon={<Settings size={20} />} label="Pengaturan" />
           </nav>
         </div>
 
         <div className="p-6 border-t-2 border-slate-100 flex flex-col gap-4">
           <button className="w-full bg-primary text-white py-3 rounded-xl border-2 border-black neo-shadow-sm font-black text-sm">
-            Redeem Coins
+            Tukar Koin
           </button>
           <button 
             onClick={onLogout}
             className="w-full flex items-center gap-3 px-4 py-3 rounded-xl border-2 border-transparent text-red-500 font-bold text-sm hover:bg-red-50"
           >
             <LogOut size={20} />
-            Logout Account
+            Keluar Akun
           </button>
         </div>
       </aside>
@@ -117,9 +117,9 @@ export default function ParentDashboard({ user, onLogout }: { user: any, onLogou
           <h2 className="text-xl font-black text-primary italic">SDN Tempurejo 1</h2>
           
           <nav className="hidden md:flex items-center gap-8">
-            <button className="text-xs font-black text-primary border-b-2 border-primary">Library</button>
-            <button className="text-xs font-black text-slate-400 hover:text-primary">Quests</button>
-            <button className="text-xs font-black text-slate-400 hover:text-primary">Hall of Fame</button>
+            <button className="text-xs font-black text-primary border-b-2 border-primary">Perpustakaan</button>
+            <button className="text-xs font-black text-slate-400 hover:text-primary">Misi</button>
+            <button className="text-xs font-black text-slate-400 hover:text-primary">Galeri Prestasi</button>
           </nav>
 
           <div className="flex items-center gap-3">
@@ -138,8 +138,8 @@ export default function ParentDashboard({ user, onLogout }: { user: any, onLogou
                  <Gem size={24} className="text-secondary-container" fill="currentColor" />
               </div>
               <div>
-                 <h3 className="text-2xl font-black tracking-tight">Parent Portal</h3>
-                 <p className="text-xs font-bold text-black/40 uppercase">Monitor your child's progress</p>
+                 <h3 className="text-2xl font-black tracking-tight">Portal Orang Tua</h3>
+                 <p className="text-xs font-bold text-black/40 uppercase">Pantau kemajuan anak Anda</p>
               </div>
            </div>
         </div>
@@ -147,50 +147,50 @@ export default function ParentDashboard({ user, onLogout }: { user: any, onLogou
         {/* Explore Categories */}
         <section className="shrink-0">
            <div className="flex justify-between items-center mb-4 px-2">
-              <h4 className="font-black text-sm uppercase tracking-widest">Explore Categories</h4>
-              <button className="text-xs font-bold text-primary hover:underline">View All</button>
+              <h4 className="font-black text-sm uppercase tracking-widest">Jelajahi Kategori</h4>
+              <button className="text-xs font-bold text-primary hover:underline">Lihat Semua</button>
            </div>
            
            <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
-              <CategoryPill label="Adventure" active />
-              <CategoryPill label="Science" color="bg-blue-100" />
-              <CategoryPill label="Comics" color="bg-yellow-100" />
-              <CategoryPill label="History" color="bg-red-500 text-white" />
-              <CategoryPill label="Biographies" color="bg-slate-100" />
-              <CategoryPill label="Math Fun" color="bg-cyan-100" />
+              <CategoryPill label="Petualangan" active />
+              <CategoryPill label="Sains" color="bg-blue-100" />
+              <CategoryPill label="Komik" color="bg-yellow-100" />
+              <CategoryPill label="Sejarah" color="bg-red-500 text-white" />
+              <CategoryPill label="Biografi" color="bg-slate-100" />
+              <CategoryPill label="Matematika Seru" color="bg-cyan-100" />
            </div>
         </section>
 
         {/* Popular Right Now Grid */}
         <section className="flex flex-col gap-4">
-           <h4 className="font-black text-sm uppercase tracking-widest px-2">Popular Right Now</h4>
+           <h4 className="font-black text-sm uppercase tracking-widest px-2">Populer Saat Ini</h4>
            
            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
               <BookCard 
                 title="Galactic Adventures" 
                 author="Prof. Starlight" 
-                tag="New Release" 
+                tag="Rilis Baru" 
                 color="bg-[#001355]" 
                 img="GALACTIC_COVER.PNG"
               />
               <BookCard 
                 title="The Robot Gardener" 
                 author="Sarah Willow" 
-                tag="Level 2 Reader" 
+                tag="Pembaca Tingkat 2" 
                 color="bg-[#004d40]" 
                 img="BOT_GARDEN.JPG"
               />
               <BookCard 
                 title="Math is Magic!" 
                 author="Dr. Polygon" 
-                tag="Editor's Pick" 
+                tag="Pilihan Editor" 
                 color="bg-[#ad031a]" 
                 img="MATH_MAGIC.SVG"
               />
               <BookCard 
                 title="Under the Oak Tree" 
                 author="Forest Friends" 
-                tag="Science" 
+                tag="Sains" 
                 color="bg-[#1b1b1c]" 
                 img="NATURE_SKETCH.SVG"
               />
@@ -201,14 +201,14 @@ export default function ParentDashboard({ user, onLogout }: { user: any, onLogou
         <section className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6 shrink-0">
            <div className="md:col-span-2 bg-white border-4 border-black rounded-[2.5rem] p-8 neo-shadow relative group">
               <div className="flex justify-between items-center mb-6">
-                 <h4 className="font-black text-lg">Weekly Reading Goal</h4>
-                 <div className="bg-secondary-container border-2 border-black px-3 py-1 rounded-full text-[10px] font-black">4/5 Books</div>
+                 <h4 className="font-black text-lg">Target Membaca Mingguan</h4>
+                 <div className="bg-secondary-container border-2 border-black px-3 py-1 rounded-full text-[10px] font-black">4/5 Buku</div>
               </div>
               
               <div className="w-full bg-slate-100 h-6 border-2 border-black rounded-full overflow-hidden mb-2 relative">
                  <div className="bg-secondary-container h-full w-[80%] border-r-2 border-black" />
                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="text-[10px] font-black uppercase text-black/40">Almost there!</span>
+                    <span className="text-[10px] font-black uppercase text-black/40">Hampir sampai!</span>
                  </div>
               </div>
            </div>
@@ -218,7 +218,7 @@ export default function ParentDashboard({ user, onLogout }: { user: any, onLogou
                  <div className="bg-white p-3 rounded-2xl border-2 border-black neo-shadow-sm -rotate-6 mb-2 text-primary">
                     <Medal size={24} />
                  </div>
-                 <p className="font-black text-xs uppercase tracking-tighter">Bookworm Badge</p>
+                 <p className="font-black text-xs uppercase tracking-tighter">Lencana Kutu Buku</p>
               </div>
               
               <button className="absolute bottom-4 right-4 bg-red-500 p-2 rounded-full border-2 border-black neo-shadow-xs hover:scale-110 transition-transform">

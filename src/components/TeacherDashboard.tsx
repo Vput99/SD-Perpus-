@@ -46,7 +46,7 @@ export default function TeacherDashboard({ user, onLogout }: { user: any, onLogo
         <div className="p-6 border-b-2 border-slate-100">
           <h1 className="text-xl font-black text-primary leading-tight">
             SDN Tempurejo 1<br/>
-            <span className="text-[10px] uppercase tracking-[0.2em] text-slate-400 italic">Level 12 Explorer</span>
+            <span className="text-[10px] uppercase tracking-[0.2em] text-slate-400 italic">Penjelajah Level 12</span>
           </h1>
         </div>
 
@@ -58,17 +58,17 @@ export default function TeacherDashboard({ user, onLogout }: { user: any, onLogo
             </div>
             <div className="overflow-hidden">
               <p className="text-sm font-black truncate text-primary">Hi, Buddy!</p>
-              <p className="text-[10px] font-bold text-slate-400 uppercase">Level 12 Explorer</p>
+              <p className="text-[10px] font-bold text-slate-400 uppercase">Penjelajah Level 12</p>
             </div>
           </div>
 
           <nav className="flex flex-col gap-2">
-            <SidebarItem icon={<BookOpen size={20} />} label="Library" />
-            <SidebarItem icon={<CheckSquare size={20} />} label="My Tasks" active />
-            <SidebarItem icon={<Gem size={20} />} label="Coin Shop" />
-            <SidebarItem icon={<Compass size={20} />} label="Quests" />
-            <SidebarItem icon={<Trophy size={20} />} label="Hall of Fame" />
-            <SidebarItem icon={<Settings size={20} />} label="Settings" />
+            <SidebarItem icon={<BookOpen size={20} />} label="Perpustakaan" />
+            <SidebarItem icon={<CheckSquare size={20} />} label="Tugas Saya" active />
+            <SidebarItem icon={<Gem size={20} />} label="Toko Koin" />
+            <SidebarItem icon={<Compass size={20} />} label="Misi" />
+            <SidebarItem icon={<Trophy size={20} />} label="Galeri Prestasi" />
+            <SidebarItem icon={<Settings size={20} />} label="Pengaturan" />
           </nav>
         </div>
 
@@ -78,7 +78,7 @@ export default function TeacherDashboard({ user, onLogout }: { user: any, onLogo
             className="w-full flex items-center gap-3 px-4 py-3 rounded-xl border-2 border-transparent text-red-500 font-bold text-sm hover:bg-red-50"
           >
             <LogOut size={20} />
-            Logout Account
+            Keluar Akun
           </button>
         </div>
       </aside>
@@ -91,9 +91,9 @@ export default function TeacherDashboard({ user, onLogout }: { user: any, onLogo
           
           <div className="flex items-center gap-8">
             <nav className="hidden md:flex items-center gap-6">
-              <button className="text-xs font-black text-primary border-b-2 border-primary">Library</button>
-              <button className="text-xs font-black text-slate-400 hover:text-primary">My Tasks</button>
-              <button className="text-xs font-black text-slate-400 hover:text-primary">Coin Shop</button>
+              <button className="text-xs font-black text-primary border-b-2 border-primary">Perpustakaan</button>
+              <button className="text-xs font-black text-slate-400 hover:text-primary">Tugas Saya</button>
+              <button className="text-xs font-black text-slate-400 hover:text-primary">Toko Koin</button>
             </nav>
             <div className="flex items-center gap-2">
               <button className="p-2 hover:bg-slate-100 rounded-lg transition-colors"><Bell size={18} /></button>
@@ -107,14 +107,14 @@ export default function TeacherDashboard({ user, onLogout }: { user: any, onLogo
         <div className="bg-primary border-4 border-black rounded-[2.5rem] p-8 neo-shadow relative overflow-hidden flex items-center justify-between min-h-[220px]">
           <div className="relative z-10 max-w-md">
              <h3 className="text-white text-4xl font-black mb-2 leading-tight">
-               Teacher Mission<br/>Control 🚀
+               Pusat Kendali<br/>Misi Guru 🚀
              </h3>
              <p className="text-white/80 font-bold text-sm mb-6">
-               Manage your classroom explorers, track their reading journey, and reward their brilliance!
+               Kelola penjelajah kelas Anda, lacak perjalanan membaca mereka, dan beri hadiah atas kecemerlangan mereka!
              </p>
              <div className="flex gap-3">
-                <div className="bg-[#ffe07f] border-2 border-black px-4 py-1.5 rounded-full font-black text-xs neo-shadow-sm self-start">Class 4B</div>
-                <div className="bg-white border-2 border-black px-4 py-1.5 rounded-full font-black text-xs neo-shadow-sm self-start">32 Explorers</div>
+                <div className="bg-[#ffe07f] border-2 border-black px-4 py-1.5 rounded-full font-black text-xs neo-shadow-sm self-start">Kelas 4B</div>
+                <div className="bg-white border-2 border-black px-4 py-1.5 rounded-full font-black text-xs neo-shadow-sm self-start">32 Penjelajah</div>
              </div>
           </div>
           
@@ -136,10 +136,10 @@ export default function TeacherDashboard({ user, onLogout }: { user: any, onLogo
             <div className="flex justify-between items-center px-2">
               <h4 className="font-black text-lg flex items-center gap-2">
                 <User className="w-5 h-5 text-primary" />
-                Explorer Progress
+                Kemajuan Penjelajah
               </h4>
               <button className="bg-white border-2 border-black px-4 py-1.5 rounded-xl text-xs font-black neo-shadow-sm flex items-center gap-2 hover:translate-y-[2px] transition-all">
-                View All <ChevronRight size={14} />
+                Lihat Semua <ChevronRight size={14} />
               </button>
             </div>
 
@@ -174,20 +174,20 @@ export default function TeacherDashboard({ user, onLogout }: { user: any, onLogo
               <div className="p-2 bg-white border-2 border-black rounded-xl neo-shadow-sm">
                 <ShoppingBag size={20} />
               </div>
-              <h4 className="font-black text-xl">Canteen Shop</h4>
+              <h4 className="font-black text-xl">Kantin Sekolah</h4>
             </div>
 
-            <p className="text-[10px] font-black uppercase text-black/60 tracking-wider">Available for Class 4B Redemption:</p>
+            <p className="text-[10px] font-black uppercase text-black/60 tracking-wider">Tersedia untuk Penukaran Kelas 4B:</p>
 
             <div className="flex flex-col gap-3">
-              <ShopItem icon="🥛" label="Box of Milk" price={20} />
-              <ShopItem icon="🥨" label="Snack Bar" price={15} />
-              <ShopItem icon="📓" label="New Notebook" price={50} />
+              <ShopItem icon="🥛" label="Kotak Susu" price={20} />
+              <ShopItem icon="🥨" label="Camilan Sehat" price={15} />
+              <ShopItem icon="📓" label="Buku Catatan Baru" price={50} />
             </div>
 
             <div className="mt-auto pt-6 border-t-2 border-black/10">
                <div className="bg-white/50 border-2 border-black border-dashed rounded-2xl p-4 flex justify-between items-center">
-                  <p className="text-xs font-black uppercase">Total Class Coins:</p>
+                  <p className="text-xs font-black uppercase">Total Koin Kelas:</p>
                   <div className="flex items-center gap-1">
                     <span className="font-black text-lg">1,450</span>
                     <Gem size={14} className="text-primary" fill="currentColor" />
@@ -202,17 +202,17 @@ export default function TeacherDashboard({ user, onLogout }: { user: any, onLogo
            <div className="relative z-10">
               <h4 className="font-black text-2xl mb-1 flex items-center gap-2">
                 <Medal className="text-red-500" />
-                Hall of Achievement
+                Galeri Pencapaian
               </h4>
-              <p className="text-xs font-bold text-black/60 uppercase">Ready to print and award certificates!</p>
+              <p className="text-xs font-bold text-black/60 uppercase">Siap mencetak dan memberikan sertifikat!</p>
            </div>
            
            <div className="flex gap-4 relative z-10">
               <button className="bg-white border-2 border-black px-6 py-2.5 rounded-xl font-black text-xs neo-shadow-sm flex items-center gap-2 hover:translate-y-[2px] transition-all">
-                <ExternalLink size={14} /> Export Grades
+                <ExternalLink size={14} /> Ekspor Nilai
               </button>
               <button className="bg-primary text-white border-2 border-black px-6 py-2.5 rounded-xl font-black text-xs neo-shadow-sm flex items-center gap-2 hover:translate-y-[2px] transition-all">
-                <Printer size={14} /> Print All
+                <Printer size={14} /> Cetak Semua
               </button>
            </div>
 
@@ -238,10 +238,10 @@ function ProgressItem({ name, progress, coins, color, img }: { name: string, pro
         <div className="flex justify-between items-center mb-2">
           <p className="font-black text-sm">{name}</p>
           <div className="flex items-center gap-3">
-             <span className="text-[10px] font-black text-primary uppercase">{progress}% Complete</span>
+             <span className="text-[10px] font-black text-primary uppercase">{progress}% Selesai</span>
              <div className="flex items-center gap-1">
                <span className="font-black text-sm">{coins}</span>
-               <p className="text-[8px] font-black text-slate-400 uppercase">Coins</p>
+               <p className="text-[8px] font-black text-slate-400 uppercase">Koin</p>
              </div>
           </div>
         </div>
@@ -259,10 +259,10 @@ function ShopItem({ icon, label, price }: { icon: string, label: string, price: 
       <div className="text-2xl">{icon}</div>
       <div className="flex-grow">
         <p className="font-black text-xs">{label}</p>
-        <p className="text-[10px] font-bold text-slate-400">{price} Coins</p>
+        <p className="text-[10px] font-bold text-slate-400">{price} Koin</p>
       </div>
       <button className="bg-primary text-white text-[10px] font-black px-3 py-1.5 rounded-lg border-2 border-black neo-shadow-xs hover:translate-y-[1px] transition-all uppercase">
-        Add
+        Tambah
       </button>
     </div>
   );
